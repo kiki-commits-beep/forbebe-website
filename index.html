@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For Bebe 💕</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:linear-gradient(135deg,#ffd6e7,#ff9eb5);
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+overflow:hidden;
+}
+
+.container{
+background:white;
+padding:35px;
+border-radius:25px;
+text-align:center;
+width:90%;
+max-width:360px;
+box-shadow:0 15px 40px rgba(0,0,0,0.15);
+}
+
+img{
+width:170px;
+margin-bottom:10px;
+}
+
+h2{
+font-size:20px;
+}
+
+button{
+padding:14px 28px;
+font-size:18px;
+border:none;
+border-radius:12px;
+margin:10px;
+cursor:pointer;
+transition:0.25s;
+}
+
+.yes{
+background:#28a745;
+color:white;
+}
+
+.no{
+background:#ff4d4d;
+color:white;
+position:relative;
+}
+
+.heart{
+position:fixed;
+top:-10px;
+font-size:22px;
+animation:fall linear infinite;
+}
+
+@keyframes fall{
+to{
+transform:translateY(110vh);
+}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<img src="https://media.tenor.com/6ov5Q9JYx8AAAAAM/cute-cat.gif">
+
+<h2 id="question">
+bolehkah aku membeli suatu barang dengan uangmu bebe?
+</h2>
+
+<button class="yes" id="yesBtn" onclick="yesClick()">Yes</button>
+<button class="no" id="noBtn" onclick="noClick()">No</button>
+
+</div>
+
+<script>
+
+let step=0
+let yesSize=18
+let noSize=18
+
+function noClick(){
+
+step++
+
+let q=document.getElementById("question")
+let noBtn=document.getElementById("noBtn")
+let yesBtn=document.getElementById("yesBtn")
+
+if(step==1){
+q.innerText="serius ga boleh bebe?😔"
+}
+
+else if(step==2){
+q.innerText="Ayolah laa bebee tidak banyak kok🥺👉🏼👈🏼"
+}
+
+else if(step==3){
+q.innerText="pliss bebe nanti aku traktir cilok 😭"
+}
+
+else{
+
+yesSize+=10
+noSize-=3
+
+yesBtn.style.fontSize=yesSize+"px"
+noBtn.style.fontSize=noSize+"px"
+
+let x=Math.random()*250-125
+let y=Math.random()*120-60
+
+noBtn.style.transform="translate("+x+"px,"+y+"px)"
+
+if(noSize<=10){
+noBtn.style.display="none"
+}
+
+}
+
+}
+
+function yesClick(){
+
+document.querySelector(".container").innerHTML=`
+<img src="https://media.tenor.com/YrS7sY3c0l4AAAAi/love.gif">
+<h2>timaaci bebe, i luv u so so so so so so sooooooo much😘</h2>
+<p>kamu bebe paling baik di dunia 💖</p>
+`
+
+confetti()
+
+}
+
+function confetti(){
+
+for(let i=0;i<120;i++){
+
+let heart=document.createElement("div")
+
+heart.className="heart"
+
+let emojis=["💖","💕","💗","💘","💞"]
+
+heart.innerHTML=emojis[Math.floor(Math.random()*emojis.length)]
+
+heart.style.left=Math.random()*100+"vw"
+
+heart.style.animationDuration=(Math.random()*3+2)+"s"
+
+document.body.appendChild(heart)
+
+}
+
+}
+
+function rainHearts(){
+
+setInterval(()=>{
+
+let heart=document.createElement("div")
+
+heart.className="heart"
+
+let emojis=["💗","💖","💕"]
+
+heart.innerHTML=emojis[Math.floor(Math.random()*emojis.length)]
+
+heart.style.left=Math.random()*100+"vw"
+
+heart.style.animationDuration=(Math.random()*4+3)+"s"
+
+document.body.appendChild(heart)
+
+},400)
+
+}
+
+rainHearts()
+
+</script>
+
+</body>
+</html>
